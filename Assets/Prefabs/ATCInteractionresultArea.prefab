@@ -871,7 +871,7 @@ MonoBehaviour:
   backgroundImage: {fileID: 4702727213484384090}
   correctColor: {r: 0.5764706, g: 0.85098046, b: 0.5764706, a: 1}
   incorrectColor: {r: 0.85098046, g: 0.60784316, b: 0.5764706, a: 1}
-  notAttemptedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  notAttemptedColor: {r: 0.7132075, g: 0.7132075, b: 0.7132075, a: 1}
 --- !u!222 &1088044076519497685
 CanvasRenderer:
   m_ObjectHideFlags: 0
