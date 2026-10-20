@@ -116,6 +116,27 @@ public class RTRDataSetUIController : MonoBehaviour
     // UNITY
     // =========================================================
 
+
+    private void Awake()
+    {
+        if (PaperManager.Instance != null &&
+            PaperManager.Instance.SelectedDataSet != null)
+        {
+            rtrDataSet = PaperManager.Instance.SelectedDataSet;
+
+            Debug.Log(
+                "RTRDataSetUIController: Using selected dataset: " +
+                rtrDataSet.name);
+        }
+        else if (rtrDataSet == null)
+        {
+            Debug.LogError(
+                "RTRDataSetUIController: No dataset selected in " +
+                "PaperManager and no fallback dataset assigned.");
+        }
+    }
+
+
     private void Start()
     {
         PopulateUI();

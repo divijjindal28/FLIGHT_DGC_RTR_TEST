@@ -16,8 +16,8 @@ MonoBehaviour:
   type: A320 NEO
   operatorName: Air India
   registration: VT-NMS
-  departure: VIDP (Delhi)
-  destination: VOMM (Chennai)
+  departure: VIDP
+  destination: VOMM
   route: W20S, W20N
   level: FL320/310
   flightRules: IFR

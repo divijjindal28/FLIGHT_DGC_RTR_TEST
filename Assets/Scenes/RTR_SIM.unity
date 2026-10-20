@@ -17662,7 +17662,7 @@ MonoBehaviour:
     \"Short explanation.\"\n}\n\nThe JSON result is the highest priority. Make sure
     it is generated before the completion token limit is reached."
   spaceUrl: https://divij28-dgca-rtr-evaluator.hf.space
-  hfToken: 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
+  hfToken: 
   questionStatusTracker: {fileID: 1499850288}
   mistakeTracker: {fileID: 1499850289}
   apiCostTracker: {fileID: 784971563}
@@ -17696,7 +17696,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b4c3cee6425296479686f6e30383c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RTRMistakeTracker
-  maxAllowedMistakes: 7
+  maxAllowedMistakes: 4
   mistakesRemainingText: {fileID: 1356145175}
 --- !u!1 &1502223402
 GameObject:

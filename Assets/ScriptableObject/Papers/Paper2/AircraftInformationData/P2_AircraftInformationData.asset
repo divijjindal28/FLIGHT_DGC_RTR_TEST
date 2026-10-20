@@ -16,8 +16,8 @@ MonoBehaviour:
   type: ATR 72
   operatorName: '-'
   registration: VT-KNT
-  departure: VABP (Bhopal)
-  destination: VECC (Kolkata)
+  departure: VABP
+  destination: VECC
   route: A 791
   level: FL210
   flightRules: IFR

@@ -20,5 +20,19 @@ public class RTRInteractionData : ScriptableObject
     [TextArea(2, 5)]
     public string atcWrongAnswerResponse;
 
+    [Header("Student Answer")]
+    [TextArea(3, 8)]
+    public string studentAnswer;
+
+    [Header("Explanation")]
+    [TextArea(3, 8)]
+    public string explanation;
+
+    [Header("Correct/Incorrect")]
+    public bool isCorrectAnswer;
+
+    [Header("Result State")]
+    public bool hasBeenAttempted;
+
     public AudioClip atcWrongAnswerAudio;
 }

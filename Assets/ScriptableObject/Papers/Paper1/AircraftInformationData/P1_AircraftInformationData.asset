@@ -16,8 +16,8 @@ MonoBehaviour:
   type: B737-800
   operatorName: Akasa Air
   registration: '-'
-  departure: VILK (Lucknow)
-  destination: VECC (Kolkata)
+  departure: VILK
+  destination: VECC
   route: R 460
   level: FL310
   flightRules: IFR

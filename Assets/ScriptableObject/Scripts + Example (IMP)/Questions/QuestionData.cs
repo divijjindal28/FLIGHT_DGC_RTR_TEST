@@ -39,6 +39,17 @@ public class QuestionData : ScriptableObject
     [TextArea(3, 8)]
     public string answer;
 
+    [Header("Student Answer")]
+    [TextArea(3, 8)]
+    public string studentAnswer;
+
+    [Header("Explanation")]
+    [TextArea(3, 8)]
+    public string explanation;
+
+    [Header("Correct/Incorrect")]
+    public bool isCorrectAnswer;
+
     [Header("ATC Interaction")]
     public bool requiresATCInteraction;
 

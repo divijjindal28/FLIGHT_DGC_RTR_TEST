@@ -16,6 +16,9 @@ MonoBehaviour:
   description: 
   scenarioType: 0
   answer: 
+  studentAnswer: 
+  explanation: 
+  isCorrectAnswer: 0
   requiresATCInteraction: 1
   interactions:
   - {fileID: 11400000, guid: 4b073ef492cb5c447bd66519194ac76d, type: 2}

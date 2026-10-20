@@ -456,6 +456,52 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
             yield break;
         }
 
+        // Save evaluation data for non-interaction questions.
+        if (!currentQuestion.requiresATCInteraction)
+        {
+            currentQuestion.studentAnswer = studentAnswer;
+            currentQuestion.isCorrectAnswer = result.correctness;
+            currentQuestion.explanation = result.reason;
+
+            Debug.Log(
+                "RTRAnswerEvaluatorTester: Saved evaluation to QuestionData.\n" +
+                "Question: " + currentQuestion.question +
+                "\nStudent Answer: " + currentQuestion.studentAnswer +
+                "\nCorrect: " + currentQuestion.isCorrectAnswer +
+                "\nExplanation: " + currentQuestion.explanation
+            );
+        }
+
+
+        // Save evaluation data for the current question or interaction.
+        if (currentQuestion.requiresATCInteraction)
+        {
+            RTRInteractionData currentInteraction =
+                questionNavigator != null
+                    ? questionNavigator.CurrentInteraction
+                    : null;
+
+            if (currentInteraction != null)
+            {
+                currentInteraction.studentAnswer = studentAnswer;
+                currentInteraction.isCorrectAnswer = result.correctness;
+                currentInteraction.explanation = result.reason;
+                currentInteraction.hasBeenAttempted = true;
+            }
+        }
+        else
+        {
+            currentQuestion.studentAnswer = studentAnswer;
+            currentQuestion.isCorrectAnswer = result.correctness;
+            currentQuestion.explanation = result.reason;
+        }
+
+        // Record a correct answer in the current session.
+        // Incorrect submissions are counted by RTRMistakeTracker.
+        if (result.correctness && PaperManager.Instance != null)
+        {
+            PaperManager.Instance.RegisterCorrectAnswer();
+        }
 
         // --------------------------------------------------
         // Display Correctness

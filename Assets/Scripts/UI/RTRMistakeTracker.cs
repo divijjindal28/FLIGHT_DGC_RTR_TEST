@@ -1,6 +1,7 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RTRMistakeTracker : MonoBehaviour
 {
@@ -38,6 +39,11 @@ public class RTRMistakeTracker : MonoBehaviour
             return;
 
         mistakesMade++;
+
+        if (PaperManager.Instance != null)
+        {
+            PaperManager.Instance.SetMistakesMade(mistakesMade);
+        }
 
         UpdateMistakesRemainingUI();
 
@@ -78,14 +84,22 @@ public class RTRMistakeTracker : MonoBehaviour
         Debug.LogError(
             "RTR Exam ended: maximum mistake allowance exceeded."
         );
+        if (PaperManager.Instance != null)
+        {
+            PaperManager.Instance.LoadResultsScene();
+        }
+        else
+        {
+            SceneManager.LoadScene("RTR_FINAL_RESULT");
+        }
+        //#if UNITY_EDITOR
+        //        // Stop Play Mode when testing in the Unity Editor.
+        //        UnityEditor.EditorApplication.isPlaying = false;
+        //#else
 
-#if UNITY_EDITOR
-        // Stop Play Mode when testing in the Unity Editor.
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        // Quit the built application.
-        Application.Quit();
-#endif
+        //        // Quit the built application.
+        //        Application.Quit();
+        //#endif
     }
 
     public void ResetMistakes()
