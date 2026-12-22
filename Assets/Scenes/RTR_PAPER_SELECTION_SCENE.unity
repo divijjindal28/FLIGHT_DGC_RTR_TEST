@@ -1048,6 +1048,7 @@ MonoBehaviour:
   populateOnStart: 1
   clearExistingCards: 1
   paperManager: {fileID: 1703949094}
+  cmsUiMode: 0
 --- !u!4 &1625964571
 Transform:
   m_ObjectHideFlags: 0
@@ -1186,7 +1187,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b031d48483fa6f499c65d19acbde4f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaperManager
+  selectedDataSet: {fileID: 0}
   testSceneName: RTR_SIM
+  resultSceneName: RTR_FINAL_RESULT
+  totalAnswerableItems: 0
+  correctAnswers: 0
+  mistakesMade: 0
+  timeTakenSeconds: 0
+  sessionStarted: 0
+  sessionFinished: 0
+  sessionStartTime: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

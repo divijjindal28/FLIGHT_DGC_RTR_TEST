@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: P3_METARInfoData
   m_EditorClassIdentifier: Assembly-CSharp::METARInfoData
   station: VIDP
-  time: 191200Z
+  time: 1912
   wind: 280/08KT
   visibility: 2000 m
   temperature: 18

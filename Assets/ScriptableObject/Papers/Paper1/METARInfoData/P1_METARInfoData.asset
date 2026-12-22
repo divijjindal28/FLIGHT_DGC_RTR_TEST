@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: P1_METARInfoData
   m_EditorClassIdentifier: Assembly-CSharp::METARInfoData
   station: VILK
-  time: 291530Z
+  time: 2915
   wind: Calm
   visibility: 4000 m
   temperature: 26
@@ -21,4 +21,4 @@ MonoBehaviour:
   qnh: 1012
   weather: FEW025, SCT120
   trend: '-'
-  otherInfo: '-'
+  otherInfo: Taxiway B closed. PAPI RWY 27 unservicable

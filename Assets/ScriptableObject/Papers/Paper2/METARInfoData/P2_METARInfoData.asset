@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: P2_METARInfoData
   m_EditorClassIdentifier: Assembly-CSharp::METARInfoData
   station: VABP
-  time: 091230Z
+  time: 0912
   wind: 300/10KT
   visibility: 6000 m
   temperature: 22
@@ -21,4 +21,4 @@ MonoBehaviour:
   qnh: 1012
   weather: NSW, FEW020, SCT100
   trend: '-'
-  otherInfo: '-'
+  otherInfo: Nagpur Arrival 125.1

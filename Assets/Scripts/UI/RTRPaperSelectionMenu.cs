@@ -1,9 +1,16 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class RTRPaperSelectionMenu : MonoBehaviour
 {
+    public enum PaperCmsUiMode
+    {
+        Canvas,
+        UIToolkit
+    }
+
     [Header("Prefab")]
     [SerializeField] private RTRPaperCardUI paperCardPrefab;
 
@@ -21,16 +28,78 @@ public class RTRPaperSelectionMenu : MonoBehaviour
 
 
     [SerializeField] private PaperManager paperManager;
+    [Header("Paper CMS UI")]
+    [SerializeField] private PaperCmsUiMode cmsUiMode = PaperCmsUiMode.Canvas;
+
+    private readonly List<LocalPaperEntry> localPapers =
+        new List<LocalPaperEntry>();
+
+    private RTRPaperCmsRuntimeUI legacyCms;
+    private RTRPaperCmsUIToolkitUI toolkitCms;
 
 
     private void Start()
     {
         ClearAllAnswerResults();
 
-        if (populateOnStart)
+        legacyCms = GetComponent<RTRPaperCmsRuntimeUI>();
+        if (legacyCms == null)
+            legacyCms = gameObject.AddComponent<RTRPaperCmsRuntimeUI>();
+
+        toolkitCms = GetComponent<RTRPaperCmsUIToolkitUI>();
+        if (toolkitCms == null)
+            toolkitCms = gameObject.AddComponent<RTRPaperCmsUIToolkitUI>();
+
+        if (cmsUiMode == PaperCmsUiMode.Canvas)
         {
-            PopulatePapers();
+            legacyCms.enabled = true;
+            toolkitCms.enabled = false;
+            legacyCms.Initialize(this);
         }
+        else
+        {
+            legacyCms.enabled = false;
+            toolkitCms.enabled = true;
+            toolkitCms.Initialize(this);
+        }
+
+        if (populateOnStart)
+            StartCoroutine(RefreshPapersRoutine());
+    }
+
+    public void RefreshPaperCatalog()
+    {
+        StartCoroutine(RefreshPapersRoutine());
+    }
+
+    private IEnumerator RefreshPapersRoutine()
+    {
+        localPapers.Clear();
+        List<string> errors;
+        List<string> paperFiles = RTRPaperFileStore.FindPaperFiles(out errors);
+        foreach (string error in errors)
+            Debug.LogWarning("RTR paper catalog: " + error, this);
+
+        foreach (string paperFile in paperFiles)
+        {
+            if (!RTRPaperFileStore.TryRead(
+                    paperFile,
+                    out RTRPaperJson paper,
+                    out string error))
+            {
+                Debug.LogWarning("Skipping local paper: " + error, this);
+                continue;
+            }
+
+            localPapers.Add(new LocalPaperEntry
+            {
+                paper = paper,
+                filePath = paperFile
+            });
+        }
+
+        PopulatePapers();
+        yield break;
     }
 
     private void ClearAllAnswerResults()
@@ -140,6 +209,21 @@ public class RTRPaperSelectionMenu : MonoBehaviour
             paperNumber++;
         }
 
+        foreach (LocalPaperEntry localPaper in localPapers)
+        {
+            RTRPaperCardUI card = Instantiate(paperCardPrefab, contentParent);
+            System.Action<string> updateAction = cmsUiMode == PaperCmsUiMode.Canvas
+                ? (System.Action<string>)legacyCms.OpenForUpdate
+                : toolkitCms.OpenForUpdate;
+            card.PopulateLocalPaper(
+                localPaper.paper,
+                localPaper.filePath,
+                paperNumber,
+                paperManager,
+                updateAction);
+            paperNumber++;
+        }
+
         Debug.Log(
             $"RTRPaperSelectionMenu: Created " +
             $"{paperNumber - 1} paper cards.",
@@ -152,5 +236,11 @@ public class RTRPaperSelectionMenu : MonoBehaviour
         {
             Destroy(contentParent.GetChild(i).gameObject);
         }
+    }
+
+    private sealed class LocalPaperEntry
+    {
+        public RTRPaperJson paper;
+        public string filePath;
     }
 }

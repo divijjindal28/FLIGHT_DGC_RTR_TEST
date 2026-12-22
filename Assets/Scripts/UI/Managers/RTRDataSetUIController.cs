@@ -348,6 +348,7 @@ public class RTRDataSetUIController : MonoBehaviour
     // BASE FREQUENCY
     // =========================================================
 
+
     private void PopulateBaseFrequency()
     {
         AircraftFrequencyData data =
@@ -362,17 +363,18 @@ public class RTRDataSetUIController : MonoBehaviour
             return;
         }
 
-        SetText(baseSMCText, data.smc.ToString("0.0"));
-        SetText(baseTowerText, data.tower.ToString("0.00"));
-        SetText(baseApproachText, data.approach.ToString("0.0"));
-        SetText(baseAreaText, data.area.ToString("0.0"));
-        SetText(baseOtherText, data.other.ToString("0.0"));
+        SetText(baseSMCText, FormatFrequency(data.smc, "0.0"));
+        SetText(baseTowerText, FormatFrequency(data.tower, "0.00"));
+        SetText(baseApproachText, FormatFrequency(data.approach, "0.0"));
+        SetText(baseAreaText, FormatFrequency(data.area, "0.0"));
+        SetText(baseOtherText, FormatFrequency(data.other, "0.0"));
     }
 
 
     // =========================================================
     // DESTINATION FREQUENCY
     // =========================================================
+
 
     private void PopulateDestinationFrequency()
     {
@@ -390,30 +392,38 @@ public class RTRDataSetUIController : MonoBehaviour
 
         SetText(
             destinationSMCText,
-            data.smc.ToString("0.0")
+            FormatFrequency(data.smc, "0.0")
         );
 
         SetText(
             destinationTowerText,
-            data.tower.ToString("0.00")
+            FormatFrequency(data.tower, "0.00")
         );
 
         SetText(
             destinationApproachText,
-            data.approach.ToString("0.0")
+            FormatFrequency(data.approach, "0.0")
         );
 
         SetText(
             destinationAreaText,
-            data.area.ToString("0.0")
+            FormatFrequency(data.area, "0.0")
         );
 
         SetText(
             destinationOtherText,
-            data.other.ToString("0.0")
+            FormatFrequency(data.other, "0.0")
         );
     }
 
+
+
+    private string FormatFrequency(float frequency, string format)
+    {
+        return frequency == 0f
+            ? "-"
+            : frequency.ToString(format);
+    }
 
     // =========================================================
     // METAR

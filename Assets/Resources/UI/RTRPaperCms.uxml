@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="cms-overlay" class="cms-overlay">
+        <ui:VisualElement class="cms-backdrop" />
+        <ui:VisualElement name="cms-dialog" class="cms-dialog">
+            <ui:VisualElement class="cms-check-badge">
+                <ui:Label text="✓" class="cms-check-mark" />
+            </ui:VisualElement>
+            <ui:Label name="cms-title" text="Create an RTR paper" class="cms-title" />
+            <ui:Label name="cms-progress" class="cms-progress" />
+            <ui:VisualElement name="cms-content" class="cms-content" />
+            <ui:Label name="cms-status" class="cms-status" />
+            <ui:VisualElement class="cms-footer">
+                <ui:Button name="cms-back" text="Back" class="cms-button cms-button-muted" />
+                <ui:Button name="cms-next" text="Continue" class="cms-button" />
+                <ui:VisualElement class="cms-footer-spacer" />
+                <ui:Button name="cms-save" text="Save paper" class="cms-button cms-button-primary" />
+                <ui:Button name="cms-cancel" text="Cancel" class="cms-button cms-button-muted" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -109,3 +109,5 @@ InitTestScene*.unity*
 *.bin
 *.onnx
 /local-llm/python-packages/
+*.zip
+/DGCA_RTR_EXECUTABLE
