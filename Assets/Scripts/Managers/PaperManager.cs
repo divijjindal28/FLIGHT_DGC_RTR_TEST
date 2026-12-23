@@ -106,6 +106,7 @@ public class PaperManager : MonoBehaviour
             return;
         }
 
+        ResetAnswerState(SelectedDataSet);
         totalAnswerableItems = CountAnswerableItems(SelectedDataSet);
         correctAnswers = 0;
         mistakesMade = 0;
@@ -118,6 +119,42 @@ public class PaperManager : MonoBehaviour
         Debug.Log(
             $"PaperManager: Session started. " +
             $"Answerable items: {TotalAnswerableItems}");
+    }
+
+    private void ResetAnswerState(RTRDataSet dataSet)
+    {
+        if (dataSet == null || dataSet.phase == null)
+            return;
+
+        foreach (PhaseElement phaseElement in dataSet.phase)
+        {
+            if (phaseElement?.flightPhaseData?.questions == null)
+                continue;
+
+            foreach (QuestionData question in phaseElement.flightPhaseData.questions)
+            {
+                if (question == null)
+                    continue;
+
+                question.studentAnswer = string.Empty;
+                question.explanation = string.Empty;
+                question.isCorrectAnswer = false;
+
+                if (question.interactions == null)
+                    continue;
+
+                foreach (RTRInteractionData interaction in question.interactions)
+                {
+                    if (interaction == null)
+                        continue;
+
+                    interaction.studentAnswer = string.Empty;
+                    interaction.explanation = string.Empty;
+                    interaction.isCorrectAnswer = false;
+                    interaction.hasBeenAttempted = false;
+                }
+            }
+        }
     }
 
     private int CountAnswerableItems(RTRDataSet dataSet)
