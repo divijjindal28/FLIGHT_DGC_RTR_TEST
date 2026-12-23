@@ -41,8 +41,11 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         new List<Func<bool>>();
     private readonly List<string> numericLabels = new List<string>();
 
-    private static readonly Color PanelColor = new Color(0.10f, 0.14f, 0.20f, 1f);
-    private static readonly Color ControlColor = new Color(0.17f, 0.22f, 0.30f, 1f);
+    private static readonly Color PanelColor = new Color(0.98f, 0.985f, 0.99f, 1f);
+    private static readonly Color ControlColor = new Color(0.94f, 0.955f, 0.97f, 1f);
+    private static readonly Color TextColor = new Color(0.12f, 0.15f, 0.19f, 1f);
+    private static readonly Color FieldBorderColor = new Color(0.67f, 0.70f, 0.74f, 1f);
+    private static readonly Color FocusBorderColor = new Color(0.12f, 0.48f, 0.82f, 1f);
     private static readonly Color ButtonColor = new Color(0.12f, 0.40f, 0.68f, 1f);
     private static readonly string[] FlightPhaseOptions =
         { "General", "PreDeparture", "EnRoute", "Arrival" };
@@ -87,7 +90,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         cmsPanel = CreateUiObject("Paper CMS Panel", canvasObject.transform);
         Stretch(cmsPanel.GetComponent<RectTransform>(), Vector2.zero, Vector2.one);
         Image backdrop = cmsPanel.AddComponent<Image>();
-        backdrop.color = new Color(0f, 0f, 0f, 0.72f);
+        backdrop.color = new Color(0.08f, 0.10f, 0.13f, 0.58f);
 
         GameObject panel = CreateUiObject("CMS Window", cmsPanel.transform);
         RectTransform panelRect = panel.GetComponent<RectTransform>();
@@ -108,7 +111,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         titleText = CreateText(panel.transform, "Create an RTR Paper", 28, FontStyles.Bold);
         titleText.gameObject.AddComponent<LayoutElement>().preferredHeight = 42;
         progressText = CreateText(panel.transform, "", 16, FontStyles.Normal);
-        progressText.color = new Color(0.72f, 0.82f, 0.93f, 1f);
+        progressText.color = new Color(0.37f, 0.42f, 0.48f, 1f);
         progressText.gameObject.AddComponent<LayoutElement>().preferredHeight = 30;
 
         GameObject scrollObject = CreateUiObject("CMS Scroll View", panel.transform);
@@ -141,7 +144,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         scrollbarRect.sizeDelta = new Vector2(16f, 0f);
         scrollbarRect.anchoredPosition = Vector2.zero;
         Image scrollbarTrack = scrollbarObject.AddComponent<Image>();
-        scrollbarTrack.color = new Color(0.07f, 0.10f, 0.15f, 0.9f);
+        scrollbarTrack.color = new Color(0.89f, 0.91f, 0.93f, 1f);
         GameObject scrollbarHandle = CreateUiObject("Handle", scrollbarObject.transform);
         RectTransform handleRect = scrollbarHandle.GetComponent<RectTransform>();
         handleRect.anchorMin = Vector2.zero;
@@ -149,7 +152,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         handleRect.offsetMin = new Vector2(2f, 2f);
         handleRect.offsetMax = new Vector2(-2f, -2f);
         Image handleImage = scrollbarHandle.AddComponent<Image>();
-        handleImage.color = new Color(0.42f, 0.55f, 0.70f, 1f);
+        handleImage.color = new Color(0.62f, 0.68f, 0.74f, 1f);
         Scrollbar scrollbar = scrollbarObject.AddComponent<Scrollbar>();
         scrollbar.direction = Scrollbar.Direction.BottomToTop;
         scrollbar.handleRect = handleRect;
@@ -179,7 +182,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         formContent = content.transform;
 
         statusText = CreateText(panel.transform, "", 18, FontStyles.Normal);
-        statusText.color = new Color(1f, 0.83f, 0.42f, 1f);
+        statusText.color = new Color(0.58f, 0.36f, 0.06f, 1f);
         statusText.gameObject.AddComponent<LayoutElement>().preferredHeight = 28;
 
         GameObject footer = CreateUiObject("CMS Actions", panel.transform);
@@ -193,7 +196,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
 
         backButton = CreateButton(footer.transform, "Back", GoBack,
             Vector2.zero, Vector2.one, new Vector2(0, 0.5f), Vector2.zero,
-            new Vector2(120, 48), new Color(0.32f, 0.36f, 0.42f, 1f));
+            new Vector2(120, 48), new Color(0.86f, 0.88f, 0.90f, 1f));
         nextButton = CreateButton(footer.transform, "Continue", GoNext,
             Vector2.zero, Vector2.one, new Vector2(0, 0.5f), Vector2.zero,
             new Vector2(150, 48));
@@ -202,7 +205,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
             new Vector2(150, 48));
         CreateButton(footer.transform, "Cancel", CloseCms,
             Vector2.zero, Vector2.one, new Vector2(0, 0.5f), Vector2.zero,
-            new Vector2(120, 48), new Color(0.32f, 0.36f, 0.42f, 1f));
+            new Vector2(120, 48), new Color(0.86f, 0.88f, 0.90f, 1f));
 
         cmsPanel.SetActive(false);
     }
@@ -502,7 +505,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
             string.IsNullOrWhiteSpace(message) ? "(empty)" : message,
             16, FontStyles.Normal);
         text.textWrappingMode = TextWrappingModes.Normal;
-        text.color = new Color(0.78f, 0.83f, 0.90f, 1f);
+        text.color = new Color(0.36f, 0.40f, 0.45f, 1f);
         LayoutElement layout = text.gameObject.AddComponent<LayoutElement>();
         layout.minHeight = 28f;
         layout.preferredHeight = 40f;
@@ -852,6 +855,11 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
             : TMP_InputField.LineType.SingleLine;
         input.textViewport = inputObject.GetComponent<RectTransform>();
         input.targetGraphic = image;
+        Outline inputOutline = inputObject.AddComponent<Outline>();
+        inputOutline.effectColor = FieldBorderColor;
+        inputOutline.effectDistance = new Vector2(1f, -1f);
+        input.onSelect.AddListener(_ => inputOutline.effectColor = FocusBorderColor);
+        input.onDeselect.AddListener(_ => inputOutline.effectColor = FieldBorderColor);
 
         GameObject textObject = CreateUiObject("Text", inputObject.transform);
         RectTransform textRect = textObject.GetComponent<RectTransform>();
@@ -861,7 +869,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         textRect.offsetMax = new Vector2(-10, -6);
         TMP_Text text = textObject.AddComponent<TextMeshProUGUI>();
         ConfigureText(text, 18, FontStyles.Normal);
-        text.color = Color.white;
+        text.color = TextColor;
         text.textWrappingMode = TextWrappingModes.Normal;
         input.textComponent = text;
         input.text = initialValue ?? string.Empty;
@@ -888,6 +896,9 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         background.color = ControlColor;
         TMP_Dropdown dropdown = dropdownObject.AddComponent<TMP_Dropdown>();
         dropdown.targetGraphic = background;
+        Outline dropdownOutline = dropdownObject.AddComponent<Outline>();
+        dropdownOutline.effectColor = FieldBorderColor;
+        dropdownOutline.effectDistance = new Vector2(1f, -1f);
 
         TMP_Text captionText = CreateText(dropdownObject.transform, "", 18, FontStyles.Normal);
         captionText.alignment = TextAlignmentOptions.Left;
@@ -936,15 +947,19 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         contentLayout.childControlHeight = true;
         contentLayout.childForceExpandWidth = true;
         contentLayout.childForceExpandHeight = false;
+        ToggleGroup optionToggleGroup = content.AddComponent<ToggleGroup>();
+        optionToggleGroup.allowSwitchOff = false;
         ContentSizeFitter contentFitter = content.AddComponent<ContentSizeFitter>();
         contentFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         dropdownScroll.content = contentRect;
 
         GameObject itemObject = CreateUiObject("Item", content.transform);
         Image itemImage = itemObject.AddComponent<Image>();
-        itemImage.color = new Color(0.17f, 0.22f, 0.30f, 1f);
+        itemImage.color = ControlColor;
         Toggle itemToggle = itemObject.AddComponent<Toggle>();
         itemToggle.targetGraphic = itemImage;
+        itemToggle.group = optionToggleGroup;
+        itemToggle.navigation = new Navigation { mode = Navigation.Mode.None };
         GameObject checkmarkObject = CreateUiObject("Item Checkmark", itemObject.transform);
         RectTransform checkmarkRect = checkmarkObject.GetComponent<RectTransform>();
         checkmarkRect.anchorMin = new Vector2(0f, 0.5f);
@@ -1027,7 +1042,10 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
     {
         GameObject card = CreateUiObject(title, parent);
         Image image = card.AddComponent<Image>();
-        image.color = new Color(0.13f, 0.18f, 0.25f, 1f);
+        image.color = new Color(0.91f, 0.93f, 0.95f, 1f);
+        Outline outline = card.AddComponent<Outline>();
+        outline.effectColor = new Color(0.72f, 0.76f, 0.80f, 1f);
+        outline.effectDistance = new Vector2(1f, -1f);
         VerticalLayoutGroup layout = card.AddComponent<VerticalLayoutGroup>();
         layout.padding = new RectOffset(12, 12, 10, 12);
         layout.spacing = 6;
@@ -1066,6 +1084,9 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         button.onClick.AddListener(() => action?.Invoke());
 
         TMP_Text text = CreateText(buttonObject.transform, label, 17, FontStyles.Bold);
+        text.color = label.StartsWith("Remove ", StringComparison.Ordinal)
+            ? Color.white
+            : color.HasValue ? TextColor : Color.white;
         text.alignment = TextAlignmentOptions.Center;
         Stretch(text.rectTransform, new Vector2(8, 3), new Vector2(-8, -3));
 
@@ -1089,7 +1110,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         TMP_Text text = textObject.AddComponent<TextMeshProUGUI>();
         ConfigureText(text, size, style);
         text.text = value;
-        text.color = Color.white;
+        text.color = TextColor;
         return text;
     }
 
@@ -1098,7 +1119,7 @@ public sealed class RTRPaperCmsRuntimeUI : MonoBehaviour
         text.font = TMP_Settings.defaultFontAsset;
         text.fontSize = size;
         text.fontStyle = style;
-        text.color = Color.white;
+        text.color = TextColor;
         text.raycastTarget = false;
     }
 

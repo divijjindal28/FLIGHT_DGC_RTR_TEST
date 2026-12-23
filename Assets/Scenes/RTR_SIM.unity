@@ -635,7 +635,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MATAR INFO
+  m_text: METAR INFO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4155,7 +4155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 53.98, y: -11.175}
+  m_AnchoredPosition: {x: 53.98, y: -26.31155}
   m_SizeDelta: {x: 107.96, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &342359061
@@ -19886,8 +19886,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 137.45999, y: -11.175}
-  m_SizeDelta: {x: 49.68, y: 0}
+  m_AnchoredPosition: {x: 216.36295, y: -26.31155}
+  m_SizeDelta: {x: 207.4862, y: 52.6231}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1698422558
 MonoBehaviour:
@@ -19901,8 +19901,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
-  m_VerticalFit: 2
+  m_HorizontalFit: 0
+  m_VerticalFit: 0
 --- !u!114 &1698422559
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class RTRQuestionNavigator : MonoBehaviour
 {
@@ -61,6 +62,7 @@ public class RTRQuestionNavigator : MonoBehaviour
     private int currentPhaseIndex = 0;
     private int currentQuestionIndex = 0;
     private int currentInteractionIndex = 0;
+    private bool sessionCompletionTriggered;
 
 
     [Header("Interaction Controller")]
@@ -139,6 +141,7 @@ public class RTRQuestionNavigator : MonoBehaviour
         currentPhaseIndex = 0;
         currentQuestionIndex = 0;
         currentInteractionIndex = 0;
+        sessionCompletionTriggered = false;
 
         DisplayCurrentQuestion();
     }
@@ -251,9 +254,27 @@ public class RTRQuestionNavigator : MonoBehaviour
             return;
         }
 
+        CompleteSession();
+    }
+
+    private void CompleteSession()
+    {
+        if (sessionCompletionTriggered)
+            return;
+
+        sessionCompletionTriggered = true;
         Debug.Log(
-            "RTRQuestionNavigator: All phases and questions are complete."
+            "RTRQuestionNavigator: All phases and questions are complete. " +
+            "Loading the results screen."
         );
+
+        if (PaperManager.Instance != null)
+        {
+            PaperManager.Instance.LoadResultsScene();
+            return;
+        }
+
+        SceneManager.LoadScene("RTR_FINAL_RESULT");
     }
 
 

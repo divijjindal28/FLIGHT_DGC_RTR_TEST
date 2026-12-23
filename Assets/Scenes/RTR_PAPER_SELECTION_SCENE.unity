@@ -1043,12 +1043,9 @@ MonoBehaviour:
   contentParent: {fileID: 191988358}
   dataSets:
   - {fileID: 11400000, guid: dcd894e34dfa3114ca2bfe9b27b09e0e, type: 2}
-  - {fileID: 11400000, guid: 1dcfb0cae58161041836b0b0b6892d3b, type: 2}
-  - {fileID: 11400000, guid: ce0b0773ea7dfa04dabbf71648fec001, type: 2}
   populateOnStart: 1
   clearExistingCards: 1
   paperManager: {fileID: 1703949094}
-  cmsUiMode: 0
 --- !u!4 &1625964571
 Transform:
   m_ObjectHideFlags: 0

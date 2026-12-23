@@ -5,12 +5,6 @@ using UnityEngine;
 
 public class RTRPaperSelectionMenu : MonoBehaviour
 {
-    public enum PaperCmsUiMode
-    {
-        Canvas,
-        UIToolkit
-    }
-
     [Header("Prefab")]
     [SerializeField] private RTRPaperCardUI paperCardPrefab;
 
@@ -28,14 +22,10 @@ public class RTRPaperSelectionMenu : MonoBehaviour
 
 
     [SerializeField] private PaperManager paperManager;
-    [Header("Paper CMS UI")]
-    [SerializeField] private PaperCmsUiMode cmsUiMode = PaperCmsUiMode.Canvas;
-
     private readonly List<LocalPaperEntry> localPapers =
         new List<LocalPaperEntry>();
 
     private RTRPaperCmsRuntimeUI legacyCms;
-    private RTRPaperCmsUIToolkitUI toolkitCms;
 
 
     private void Start()
@@ -45,23 +35,8 @@ public class RTRPaperSelectionMenu : MonoBehaviour
         legacyCms = GetComponent<RTRPaperCmsRuntimeUI>();
         if (legacyCms == null)
             legacyCms = gameObject.AddComponent<RTRPaperCmsRuntimeUI>();
-
-        toolkitCms = GetComponent<RTRPaperCmsUIToolkitUI>();
-        if (toolkitCms == null)
-            toolkitCms = gameObject.AddComponent<RTRPaperCmsUIToolkitUI>();
-
-        if (cmsUiMode == PaperCmsUiMode.Canvas)
-        {
-            legacyCms.enabled = true;
-            toolkitCms.enabled = false;
-            legacyCms.Initialize(this);
-        }
-        else
-        {
-            legacyCms.enabled = false;
-            toolkitCms.enabled = true;
-            toolkitCms.Initialize(this);
-        }
+        legacyCms.enabled = true;
+        legacyCms.Initialize(this);
 
         if (populateOnStart)
             StartCoroutine(RefreshPapersRoutine());
@@ -212,15 +187,12 @@ public class RTRPaperSelectionMenu : MonoBehaviour
         foreach (LocalPaperEntry localPaper in localPapers)
         {
             RTRPaperCardUI card = Instantiate(paperCardPrefab, contentParent);
-            System.Action<string> updateAction = cmsUiMode == PaperCmsUiMode.Canvas
-                ? (System.Action<string>)legacyCms.OpenForUpdate
-                : toolkitCms.OpenForUpdate;
             card.PopulateLocalPaper(
                 localPaper.paper,
                 localPaper.filePath,
                 paperNumber,
                 paperManager,
-                updateAction);
+                legacyCms.OpenForUpdate);
             paperNumber++;
         }
 
