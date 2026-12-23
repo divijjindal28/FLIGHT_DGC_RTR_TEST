@@ -28,6 +28,7 @@ public class WhisperRealtimeRecorder : MonoBehaviour
     [SerializeField] private Button recordButton;
     [SerializeField] private TMP_Text transcriptText;
     [SerializeField] private TMP_InputField transcriptInputField;
+    [SerializeField] private TMP_InputField devPortalExpedtedAnwerAndStudentInputField;
     [SerializeField] private Button sendButton;
 
     [Header("Whisper Model")]
@@ -70,6 +71,14 @@ public class WhisperRealtimeRecorder : MonoBehaviour
 
     private UIProceduralRoundedRect recordButtonBackground;
 
+
+    [Header("Script References")]
+    [SerializeField] private RTRAnswerEvaluatorTester rtrAnswerEvaluatorTester;
+
+    [Header("Dialogues")]
+    [SerializeField] private GameObject DialogueContainer;
+    [SerializeField] private GameObject SpeechValidationDialogue;
+
     private void Start()
     {
         if (recognitionMode == SpeechRecognitionMode.OfflineWhisper)
@@ -79,6 +88,28 @@ public class WhisperRealtimeRecorder : MonoBehaviour
 
         if (transcriptText != null)
             transcriptText.text = "";
+
+        if(sendButton != null)
+            sendButton.onClick.AddListener(
+                SendStudentAnswerForEvaluation
+            );
+        
+    }
+
+    private void SendStudentAnswerForEvaluation() {
+        devPortalExpedtedAnwerAndStudentInputField.text = transcriptInputField.text;
+        rtrAnswerEvaluatorTester.SendAnswer();
+    }
+
+    private void ShowHideSpeechValidationDialogue(bool isVisible)
+    {
+        if (DialogueContainer != null && SpeechValidationDialogue != null)
+        {
+            DialogueContainer.SetActive(isVisible);
+            SpeechValidationDialogue.SetActive(isVisible);
+        }
+
+        Debug.Log("ShowHideSpeechValidationDialogue: " + isVisible);
     }
 
     // =========================================================
@@ -314,6 +345,7 @@ public class WhisperRealtimeRecorder : MonoBehaviour
 
     private void StopRecording()
     {
+        ShowHideSpeechValidationDialogue(true);
         if (!isRecording)
             return;
 
@@ -363,6 +395,8 @@ public class WhisperRealtimeRecorder : MonoBehaviour
         ProcessRecording(
             recordedPosition
         );
+
+        
     }
 
     // =========================================================
@@ -660,8 +694,11 @@ public class WhisperRealtimeRecorder : MonoBehaviour
         if (transcriptInputField != null)
             transcriptInputField.text = result;
 
-        if (sendButton != null)
-            sendButton.onClick.Invoke();
+        if(devPortalExpedtedAnwerAndStudentInputField != null)
+            devPortalExpedtedAnwerAndStudentInputField.text = result;
+
+        //if (sendButton != null)
+        //    sendButton.onClick.Invoke();
     }
 
     [Serializable]

@@ -41,7 +41,6 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private RTRQuestionNavigator questionNavigator;
-
     [SerializeField] private TMP_InputField studentAnswerInput;
 
     [SerializeField] private Button sendButton;
@@ -61,6 +60,11 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
 
     [SerializeField] private TMP_Text correctnessText;
 
+    // --------------------------------------------------
+    // Dialogue
+    // --------------------------------------------------
+    [SerializeField] private GameObject DialogueContainer;
+    [SerializeField] private GameObject EvaluationDialogue;
 
     // --------------------------------------------------
     // Evaluation Mode
@@ -137,6 +141,11 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
     // --------------------------------------------------
     // Setup Evaluator
     // --------------------------------------------------
+
+    private void ShowHideEvaluationDialogue(bool isVisible) {
+        DialogueContainer.SetActive(isVisible);
+        EvaluationDialogue.SetActive(isVisible);
+    }
 
     private void SetupEvaluator()
     {
@@ -353,6 +362,8 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
         if (reasonText != null)
             reasonText.text = "Evaluating...";
 
+        if(DialogueContainer != null && EvaluationDialogue != null)
+            ShowHideEvaluationDialogue(true);
 
         if (correctnessText != null)
             correctnessText.text = "";
@@ -380,6 +391,9 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
 
             if (reasonText != null)
                 reasonText.text = "Expected answer is not configured.";
+
+            if (DialogueContainer != null && EvaluationDialogue != null)
+                ShowHideEvaluationDialogue(false);
 
             if (sendButton != null)
                 sendButton.interactable = true;
@@ -413,6 +427,9 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
                     "Evaluation failed.";
             }
 
+            if (DialogueContainer != null && EvaluationDialogue != null)
+                ShowHideEvaluationDialogue(false);
+
 
             if (correctnessText != null)
                 correctnessText.text = "";
@@ -443,7 +460,8 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
                 reasonText.text =
                     "No evaluation result received.";
             }
-
+            if (DialogueContainer != null && EvaluationDialogue != null)
+                ShowHideEvaluationDialogue(false);
 
             if (correctnessText != null)
                 correctnessText.text = "";
@@ -543,6 +561,9 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
                 result.reason;
         }
 
+        if (DialogueContainer != null && EvaluationDialogue != null)
+            ShowHideEvaluationDialogue(false);
+
         // Count incorrect answers for both normal questions and ATC interactions.
         if (!result.correctness && mistakeTracker != null)
         {
@@ -633,7 +654,17 @@ public class RTRAnswerEvaluatorTester : MonoBehaviour
 
             // Correct answer on the final interaction.
             if (questionNavigator != null)
+            {
+                if (questionStatusTracker != null)
+                {
+                    questionStatusTracker.SetQuestionResult(
+                        questionNavigator.GetGlobalQuestionNumber(),
+                        true
+                    );
+                }
+
                 questionNavigator.NextQuestion();
+            }
 
             if (interactionController != null)
                 interactionController.HideInteractionArea();
